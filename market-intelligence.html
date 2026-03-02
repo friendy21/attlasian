@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATLAS INTELLIGENCE — Market Intelligence</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-mark">A</div>
+        <div class="logo-text">
+          <div class="logo-name">ATLAS</div>
+          <div class="logo-sub">Intelligence</div>
+        </div>
+      </div>
+
+      <nav>
+        <a class="nav-item" href="index.html">Dashboard</a>
+
+        <div class="nav-header">Market Intelligence</div>
+        <div class="nav-item active" href="market-intelligence.html">Sentiment Index</div>
+        <a class="nav-item" href="market-intelligence.html#hub">Intelligence Hub</a>
+        <a class="nav-item" href="market-intelligence.html#cross">Cross-Segment Insights</a>
+
+        <div class="nav-header">Firm Benchmarks</div>
+        <a class="nav-item" href="firm-benchmarks.html">Firm Profile (R-1)</a>
+        <a class="nav-item" href="firm-benchmarks.html#r2">Compliance (R-2)</a>
+        <a class="nav-item" href="firm-benchmarks.html#r3">Technology (R-3)</a>
+        <a class="nav-item" href="firm-benchmarks.html#r4">AI & Automation (R-4)</a>
+        <a class="nav-item" href="firm-benchmarks.html#r5">Staffing & Succession (R-5)</a>
+        <a class="nav-item" href="firm-benchmarks.html#r6">Revenue Strategy (R-6)</a>
+        <a class="nav-item" href="firm-benchmarks.html#r7">Investments (R-7)</a>
+        <a class="nav-item" href="firm-benchmarks.html#r8">Client & Growth (R-8)</a>
+        <a class="nav-item" href="firm-benchmarks.html#r9">Wealth Transfer (R-9)</a>
+        <a class="nav-item" href="firm-benchmarks.html#r10">Macro Outlook (R-10)</a>
+        <a class="nav-item" href="firm-benchmarks.html#r11">Strategic Outlook (R-11)</a>
+
+        <div class="nav-header">Compliance Practice</div>
+        <a class="nav-item" href="compliance-practice.html">Operator Profile (CO-1)</a>
+        <a class="nav-item" href="compliance-practice.html#co2">Exam Management (CO-2)</a>
+        <a class="nav-item" href="compliance-practice.html#co3">Policy & Supervision (CO-3)</a>
+        <a class="nav-item" href="compliance-practice.html#co4">AI Governance (CO-4)</a>
+        <a class="nav-item" href="compliance-practice.html#co5">Practice Economics (CO-5)</a>
+        <a class="nav-item" href="compliance-practice.html#co6">Marketing & Reg BI (CO-6)</a>
+      </nav>
+
+      <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border-color); font-size: 12px; color: var(--text-secondary);">
+        <div style="font-weight: 700; margin-bottom: 8px;">Viewing as:</div>
+        <div>Outsourced Compliance</div>
+        <div style="font-size: 11px; margin-top: 4px;">HNW | $500M–$1B | n=47</div>
+      </div>
+    </aside>
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">Market Intelligence</div>
+      <div style="display: flex; align-items: center; gap: 24px;">
+        <div class="toggle-pill">
+          <button class="toggle-btn active" onclick="toggleSegment('within')">Within Segment</button>
+          <button class="toggle-btn" onclick="toggleSegment('cross')">Cross-Segment View</button>
+        </div>
+        <div class="badge">Tier 2 — Developing</div>
+        <div class="badge">Last refreshed: Jan 1, 2026</div>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <main class="content">
+      <!-- SENTIMENT INDEX SECTION -->
+      <div class="page-title">Advisor Sentiment Index</div>
+      <p class="page-subtitle">Quarterly publication of advisor confidence and outlook across all segments</p>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Q1 2026 Composite Score</div>
+            <div class="card-subtitle">Overall advisor sentiment improved +3 points from Q4 2025</div>
+          </div>
+        </div>
+        <div class="two-column">
+          <div>
+            <div style="font-size: 56px; font-weight: 800; color: var(--accent-blue); margin-bottom: 16px;">61</div>
+            <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 20px;">Prior Quarter: 58 (+3 points)</p>
+            <div class="stat-grid" style="grid-template-columns: 1fr;">
+              <div class="stat-card">
+                <div class="stat-label">Business Growth Confidence</div>
+                <div class="stat-value" style="font-size: 32px;">64</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Regulatory Sentiment</div>
+                <div class="stat-value" style="font-size: 32px;">52</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Economic Outlook</div>
+                <div class="stat-value" style="font-size: 32px;">59</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Competitive Anxiety</div>
+                <div class="stat-value" style="font-size: 32px;">68</div>
+                <div class="stat-peer">Higher = less anxiety</div>
+              </div>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <div class="chart-title">Sentiment by Segment</div>
+            <div class="chart-container">
+              <canvas id="sentimentSegmentChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Historical Trends</div>
+            <div class="card-subtitle">Sentiment evolution over 8 quarters</div>
+          </div>
+        </div>
+        <div class="chart-wrapper">
+          <div class="chart-title">Sentiment Index — 2 Year History</div>
+          <div class="chart-container">
+            <canvas id="sentimentHistoryChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTELLIGENCE HUB SECTION -->
+      <div id="hub">
+        <div class="page-title" style="margin-top: 48px;">Intelligence Hub</div>
+        <p class="page-subtitle">Top data gaps and strategic priorities from advisor feedback</p>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Most Cited Data Gaps</div>
+              <div class="card-subtitle">What advisors need most</div>
+            </div>
+          </div>
+          <div class="tag-cloud">
+            <span class="tag oc" style="font-size: 20px;">Fee benchmarking</span>
+            <span class="tag ecco" style="font-size: 18px;">Compliance cost data</span>
+            <span class="tag agg" style="font-size: 16px;">AI governance standards</span>
+            <span class="tag oc" style="font-size: 15px;">Succession valuation</span>
+            <span class="tag tamp" style="font-size: 14px;">Next-gen client data</span>
+            <span class="tag ecco" style="font-size: 13px;">Tech vendor satisfaction</span>
+            <span class="tag oc" style="font-size: 12px;">Staffing ratios</span>
+            <span class="tag oc" style="font-size: 11px;">Exam outcome data</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Fix One Thing — Top Priorities</div>
+              <div class="card-subtitle">If you could improve one thing, what would it be?</div>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div class="metric-row">
+              <span class="metric-rank">1</span>
+              <span class="metric-text">Clearer AI governance guidance from our CCO</span>
+              <span class="metric-pct">31%</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-rank">2</span>
+              <span class="metric-text">Better CRM and portfolio system integration</span>
+              <span class="metric-pct">27%</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-rank">3</span>
+              <span class="metric-text">Streamlined marketing compliance review</span>
+              <span class="metric-pct">24%</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-rank">4</span>
+              <span class="metric-text">Succession plan documentation</span>
+              <span class="metric-pct">21%</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-rank">5</span>
+              <span class="metric-text">Next-gen advisor hiring pipeline</span>
+              <span class="metric-pct">18%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CROSS-SEGMENT SECTION -->
+      <div id="cross">
+        <div class="page-title" style="margin-top: 48px;">Cross-Segment Insights</div>
+        <p class="page-subtitle">Advanced analysis across all compliance models</p>
+
+        <div class="banner">
+          <div class="banner-icon">!</div>
+          <span>Preview — ECCO segment pending full dataset (19/25 respondents). Full insights will be available once threshold is reached.</span>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Data Readiness Status</div>
+              <div class="card-subtitle">Respondent threshold: 25 firms per segment</div>
+            </div>
+          </div>
+          <div class="stat-grid" style="grid-template-columns: repeat(4, 1fr);">
+            <div class="stat-card">
+              <div class="stat-label">AGG</div>
+              <div class="stat-value" style="font-size: 32px;">31</div>
+              <div class="stat-peer" style="color: var(--seg-ecco);">Threshold met</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">TAMP</div>
+              <div class="stat-value" style="font-size: 32px;">28</div>
+              <div class="stat-peer" style="color: var(--seg-ecco);">Threshold met</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">OC</div>
+              <div class="stat-value" style="font-size: 32px;">47</div>
+              <div class="stat-peer" style="color: var(--seg-ecco);">Threshold met</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">ECCO</div>
+              <div class="stat-value" style="font-size: 32px;">19</div>
+              <div class="stat-peer" style="color: #DC2626;">Pending (6 more)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Compliance Cost by Model</div>
+              <div class="card-subtitle">Cost as percentage of revenue by firm size and compliance structure</div>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <div class="chart-title">Multi-Segment Cost Curve</div>
+            <div class="chart-container">
+              <canvas id="crossSegmentChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Exam Outcomes by Segment</div>
+              <div class="card-subtitle">Regulatory exam results across compliance models</div>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <div class="chart-title">Exam Outcomes Distribution</div>
+            <div class="chart-container" style="height: 280px;">
+              <canvas id="examOutcomeChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- TICKER -->
+    <footer class="ticker">
+      <div class="ticker-content">
+        <span>SOC 2 COMPLIANT</span>
+        <span class="ticker-sep">•</span>
+        <span>4 COMPLIANCE SEGMENTS</span>
+        <span class="ticker-sep">•</span>
+        <span>2,400+ FIRMS TRACKED</span>
+        <span class="ticker-sep">•</span>
+        <span>Q1 2026 SENTIMENT INDEX: 61</span>
+        <span class="ticker-sep">•</span>
+        <span>11 BENCHMARK MODULES</span>
+        <span class="ticker-sep">•</span>
+        <span>QUARTERLY PUBLICATION CYCLE</span>
+        <span class="ticker-sep">•</span>
+        <span>ADVISOR SENTIMENT UP 3pts Q4→Q1</span>
+        <span class="ticker-sep">•</span>
+        <span>SOC 2 COMPLIANT</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // Sentiment Segment Chart
+    const sentimentSegmentCtx = document.getElementById('sentimentSegmentChart');
+    if (sentimentSegmentCtx) {
+      new Chart(sentimentSegmentCtx, {
+        type: 'bar',
+        data: {
+          labels: ['AGG', 'TAMP', 'OC', 'ECCO'],
+          datasets: [{
+            label: 'Sentiment Score',
+            data: [58, 60, 63, 65],
+            backgroundColor: [chartColors.agg, chartColors.tamp, chartColors.oc, chartColors.ecco],
+            borderRadius: 6,
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              ticks: { color: '#9CA3AF', font: { size: 12, weight: '500' } },
+              grid: { color: 'rgba(0, 0, 0, 0.05)' }
+            },
+            x: {
+              ticks: { color: '#9CA3AF', font: { size: 12, weight: '500' } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    // Sentiment History Chart
+    const sentimentHistoryCtx = document.getElementById('sentimentHistoryChart');
+    if (sentimentHistoryCtx) {
+      new Chart(sentimentHistoryCtx, {
+        type: 'line',
+        data: {
+          labels: ['Q1 2025', 'Q2 2025', 'Q3 2025', 'Q4 2025', 'Q1 2026'],
+          datasets: [{
+            label: 'Composite Score',
+            data: [54, 57, 58, 58, 61],
+            borderColor: chartColors.oc,
+            backgroundColor: 'rgba(37, 99, 235, 0.05)',
+            borderWidth: 2.5,
+            tension: 0.4,
+            fill: true,
+            pointRadius: 5,
+            pointBackgroundColor: chartColors.oc,
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              ticks: { color: '#9CA3AF', font: { size: 12, weight: '500' } },
+              grid: { color: 'rgba(0, 0, 0, 0.05)' }
+            },
+            x: {
+              ticks: { color: '#9CA3AF', font: { size: 12, weight: '500' } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    // Cross-Segment Chart
+    const crossSegmentCtx = document.getElementById('crossSegmentChart');
+    if (crossSegmentCtx) {
+      new Chart(crossSegmentCtx, {
+        type: 'line',
+        data: {
+          labels: ['<$100M', '$100M–$500M', '$500M–$1B', '$1B–$5B', '$5B+'],
+          datasets: [
+            {
+              label: 'OC',
+              data: [4.8, 3.8, 2.9, 2.2, 1.7],
+              borderColor: chartColors.oc,
+              backgroundColor: 'rgba(37, 99, 235, 0.05)',
+              borderWidth: 2.5,
+              tension: 0.4,
+              fill: true,
+              pointRadius: 5,
+            },
+            {
+              label: 'ECCO',
+              data: [7.1, 5.2, 3.4, 2.1, 1.5],
+              borderColor: chartColors.ecco,
+              backgroundColor: 'rgba(22, 163, 74, 0.05)',
+              borderWidth: 2.5,
+              tension: 0.4,
+              fill: true,
+              pointRadius: 5,
+            },
+            {
+              label: 'AGG',
+              data: [2.2, 1.9, 1.6, 1.4, 1.2],
+              borderColor: chartColors.agg,
+              backgroundColor: 'rgba(217, 119, 6, 0.05)',
+              borderWidth: 2.5,
+              tension: 0.4,
+              fill: true,
+              pointRadius: 5,
+            },
+            {
+              label: 'TAMP',
+              data: [2.5, 2.1, 1.8, 1.5, 1.3],
+              borderColor: chartColors.tamp,
+              backgroundColor: 'rgba(124, 58, 237, 0.05)',
+              borderWidth: 2.5,
+              tension: 0.4,
+              fill: true,
+              pointRadius: 5,
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: true,
+              position: 'bottom',
+              labels: { color: '#6B7280', font: { size: 12, weight: '600' }, padding: 16 }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 8,
+              ticks: { color: '#9CA3AF', font: { size: 12, weight: '500' }, callback: v => v.toFixed(1) + '%' },
+              grid: { color: 'rgba(0, 0, 0, 0.05)' }
+            },
+            x: {
+              ticks: { color: '#9CA3AF', font: { size: 12, weight: '500' } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    // Exam Outcome Chart
+    const examOutcomeCtx = document.getElementById('examOutcomeChart');
+    if (examOutcomeCtx) {
+      new Chart(examOutcomeCtx, {
+        type: 'bar',
+        data: {
+          labels: ['AGG', 'TAMP', 'OC', 'ECCO'],
+          datasets: [
+            {
+              label: 'No Deficiencies',
+              data: [42, 45, 48, 51],
+              backgroundColor: '#16A34A',
+            },
+            {
+              label: 'Minor Deficiencies',
+              data: [38, 38, 35, 32],
+              backgroundColor: '#F59E0B',
+            },
+            {
+              label: 'Moderate',
+              data: [15, 14, 12, 13],
+              backgroundColor: '#D97706',
+            },
+            {
+              label: 'Serious',
+              data: [5, 3, 5, 4],
+              backgroundColor: '#DC2626',
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          stacked: true,
+          plugins: {
+            legend: {
+              display: true,
+              position: 'bottom',
+              labels: { color: '#6B7280', font: { size: 12, weight: '600' }, padding: 12 }
+            }
+          },
+          scales: {
+            y: {
+              ticks: { color: '#9CA3AF', font: { size: 12, weight: '500' } },
+              grid: { color: 'rgba(0, 0, 0, 0.05)' }
+            },
+            x: {
+              ticks: { color: '#9CA3AF', font: { size: 12, weight: '500' } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>

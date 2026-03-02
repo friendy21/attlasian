@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insights Explorer</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300..700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <style>
+        /* Inlined Atlas Design System */
+        :root {
+            --bg-base: #0B1120;
+            --bg-surface: #111827;
+            --bg-elevated: #1A2638;
+            --bg-hover: #1F3050;
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --border-default: rgba(255, 255, 255, 0.10);
+            --border-focus: rgba(37, 99, 235, 0.60);
+            --text-primary: #F1F5F9;
+            --text-secondary: #94A3B8;
+            --text-tertiary: #475569;
+            --blue: #2563EB;
+            --success: #22C55E;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --seg-agg: #D97706;
+            --seg-tamp: #7C3AED;
+            --seg-oc: #2563EB;
+            --seg-ecco: #16A34A;
+            --co-agg: #0891B2;
+            --co-ecco: #0D9488;
+            --co-tamp: #6366F1;
+            --co-icco: #BE185D;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            font-family: 'DM Sans', system-ui, sans-serif;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .hero-headline {
+            font-family: 'DM Serif Display', serif;
+        }
+
+        .shell {
+            display: grid;
+            grid-template-columns: 264px 1fr;
+            grid-template-rows: 56px 1fr;
+            grid-template-areas: "sidebar topbar" "sidebar main";
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            grid-area: sidebar;
+            background: var(--bg-surface);
+            border-right: 1px solid var(--border-default);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .topbar {
+            grid-area: topbar;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-default);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+        }
+
+        .main {
+            grid-area: main;
+            background: var(--bg-base);
+            display: flex;
+            overflow: hidden;
+        }
+
+        .sidebar-logo {
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-hex {
+            width: 24px;
+            height: 24px;
+            background: var(--blue);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+        }
+
+        .nav-wrap {
+            flex: 1;
+            padding: 12px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .nav-section-label {
+            font-size: 11px;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 12px 24px 8px;
+            font-weight: 600;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 24px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.15s;
+            border-left: 2px solid transparent;
+        }
+
+        .nav-link:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .nav-link.active {
+            border-left-color: var(--blue);
+            background: rgba(37, 99, 235, 0.12);
+            color: #60A5FA;
+        }
+
+        .nav-link .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--text-tertiary);
+        }
+
+        .nav-link.sub-item {
+            padding-left: 46px;
+            font-size: 12px;
+        }
+
+        .segment-pill {
+            display: flex;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-default);
+            border-radius: 100px;
+            overflow: hidden;
+        }
+
+        .seg-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 6px 16px;
+            font-size: 12px;
+            cursor: pointer;
+            font-weight: 500;
+            font-family: inherit;
+        }
+
+        .seg-btn.active {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .explorer-layout {
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+
+        .filter-rail {
+            width: 280px;
+            min-width: 280px;
+            background: var(--bg-surface);
+            border-right: 1px solid var(--border-default);
+            padding: 24px;
+            overflow-y: auto;
+        }
+
+        .canvas-area {
+            flex: 1;
+            padding: 24px 32px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-group {
+            margin-bottom: 24px;
+        }
+
+        .filter-label {
+            font-size: 11px;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .rail-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        .rail-checkbox input {
+            accent-color: var(--blue);
+        }
+
+        .rail-checkbox:hover {
+            color: var(--text-primary);
+        }
+
+        .rail-select {
+            width: 100%;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-default);
+            color: var(--text-primary);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .rail-select:focus {
+            border-color: var(--border-focus);
+        }
+
+        .pill-toggles {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .rail-pill {
+            padding: 4px 12px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .rail-pill.active {
+            background: rgba(37, 99, 235, 0.2);
+            border-color: rgba(37, 99, 235, 0.5);
+            color: #60A5FA;
+        }
+
+        .chart-icons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .c-icon {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-default);
+            border-radius: 6px;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+
+        .c-icon.active {
+            background: rgba(37, 99, 235, 0.15);
+            border-color: var(--border-focus);
+            color: #60A5FA;
+        }
+
+        .co-toggle-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px;
+            background: rgba(190, 24, 93, 0.08);
+            border: 1px solid rgba(190, 24, 93, 0.2);
+            border-radius: 8px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 36px;
+            height: 20px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--bg-hover);
+            transition: .3s;
+            border-radius: 20px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 14px;
+            width: 14px;
+            left: 3px;
+            bottom: 3px;
+            background-color: #94A3B8;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: #BE185D;
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(16px);
+            background-color: #fff;
+        }
+
+        .grid-2x2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            flex: 1;
+            min-height: 400px;
+        }
+
+        .card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-default);
+            border-radius: 12px;
+            padding: 20px;
+            animation: fadeIn 0.4s ease both;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.2s;
+        }
+
+        .card:hover {
+            border-color: rgba(255, 255, 255, 0.14);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+            transform: translateY(-1px);
+        }
+
+        .card-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .chart-area {
+            flex: 1;
+            position: relative;
+            width: 100%;
+            min-height: 200px;
+        }
+
+        .insight-summary {
+            margin-top: 24px;
+            padding: 20px;
+            background: rgba(37, 99, 235, 0.08);
+            border: 1px solid rgba(37, 99, 235, 0.28);
+            border-radius: 8px;
+            display: flex;
+            gap: 16px;
+        }
+
+        /* Objective 3 Features */
+        .export-btn {
+            background: none;
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            color: var(--text-tertiary);
+            padding: 4px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .export-btn:hover {
+            border-color: rgba(37, 99, 235, 0.4);
+            color: #3B82F6;
+            background: rgba(37, 99, 235, 0.08);
+        }
+
+        .tier-banner {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tier-badge {
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .tier-2 {
+            background: rgba(245, 158, 11, 0.12);
+            color: #F59E0B;
+            border: 1px solid rgba(245, 158, 11, 0.25);
+        }
+
+        .tier-progress-wrap {
+            width: 80px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.07);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .tier-progress-bar {
+            height: 100%;
+            background: #F59E0B;
+            border-radius: 2px;
+            transition: width 0.6s ease;
+        }
+
+        .tier-note {
+            font-size: 10px;
+            color: #475569;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes navRipple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Command Palette */
+        .cmd-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #94A3B8;
+            transition: background 0.1s, color 0.1s;
+            cursor: pointer;
+        }
+
+        .cmd-item:hover,
+        .cmd-item:focus {
+            background: #1A2638;
+            color: #F1F5F9;
+            outline: none;
+        }
+
+        .cmd-icon {
+            font-size: 14px;
+            width: 20px;
+            text-align: center;
+            color: #2563EB;
+        }
+
+        .cmd-label {
+            flex: 1;
+            font-size: 13px;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .cmd-tag {
+            font-size: 10px;
+            background: rgba(37, 99, 235, 0.15);
+            color: #3B82F6;
+            padding: 2px 7px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="shell">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-hex"></div>
+                <div>
+                    <div style="font-family:'DM Serif Display',serif;font-size:20px;line-height:1">ATLAS</div>
+                    <div style="font-size:11px;color:var(--text-secondary);letter-spacing:1px;text-transform:uppercase">
+                        Intelligence</div>
+                </div>
+            </div>
+            <nav class="nav-wrap">
+                <a class="nav-link" href="index.html"><span class="dot"></span> Dashboard</a>
+                <div class="nav-section-label">Market Intelligence</div>
+                <a class="nav-link" href="market-intelligence.html"><span class="dot"></span> Sentiment Index</a>
+                <a class="nav-link sub-item" href="market-intelligence.html#hub">Intelligence Hub</a>
+                <a class="nav-link sub-item" href="market-intelligence.html#cross">Cross-Segment Insights</a>
+                <a class="nav-link sub-item active" href="atlas-insights-explorer.html">Insights Explorer</a>
+                <div class="nav-section-label">Firm Benchmarks</div>
+                <a class="nav-link" href="firm-benchmarks.html"><span class="dot"></span> Firm Profile (R-1)</a>
+            </nav>
+            <div style="padding:20px 24px;border-top:1px solid var(--border-subtle);background:var(--bg-elevated)">
+                <div style="font-size:11px;color:var(--text-tertiary);margin-bottom:4px">VIEWING AS</div>
+                <div style="font-size:13px;color:var(--text-primary);font-weight:500">Advisor OC</div>
+                <div style="font-size:11px;color:var(--text-secondary)">HNW | $500M–$1B | n=47</div>
+            </div>
+        </aside>
+
+        <header class="topbar">
+            <div style="font-size:16px;font-weight:600">Insights Explorer</div>
+            <div style="display:flex;align-items:center;gap:16px">
+                <div class="segment-pill" role="group" aria-label="Segment view toggle">
+                    <button class="seg-btn active" data-mode="within" aria-pressed="true">Within Segment</button>
+                    <button class="seg-btn" data-mode="cross" aria-pressed="false">Cross-Segment</button>
+                </div>
+                <span class="segment-mode-label" aria-live="polite"
+                    style="font-size:12px;color:var(--text-secondary)">Within Segment — OC</span>
+                <div id="tier-banner-container"></div>
+            </div>
+        </header>
+
+        <main class="main">
+            <div class="explorer-layout">
+                <!-- FILTER RAIL -->
+                <!-- /* Final build: replace filter rail with live API query builder */ -->
+                <div class="filter-rail">
+                    <div class="filter-group">
+                        <div class="filter-label">Segment Filter</div>
+                        <div class="pill-toggles">
+                            <div class="rail-pill active">OC</div>
+                            <div class="rail-pill active">eCCO</div>
+                            <div class="rail-pill active">AGG</div>
+                            <div class="rail-pill active">TAMP</div>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <div class="filter-label">Metric Selector</div>
+                        <select class="rail-select" id="metricSelector" aria-label="Metric Selector">
+                            <option value="AUM Per Advisor">AUM Per Advisor</option>
+                            <option value="Compliance Cost Ratio">Compliance Cost Ratio</option>
+                            <option value="Exam Deficiency Rate">Exam Deficiency Rate</option>
+                            <option value="Revenue Per Client">Revenue Per Client</option>
+                            <option value="Technology Spend %">Technology Spend %</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <div class="filter-label">Cross-Reference Overlay</div>
+                        <div class="co-toggle-wrap">
+                            <span style="font-size:12px;color:var(--text-primary);font-weight:500">Compare to CO</span>
+                            <label class="switch" aria-label="Compare to CO Series overlay">
+                                <input type="checkbox" id="coToggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div style="font-size:10px;color:var(--text-tertiary);margin-top:6px;line-height:1.4">Overlays
+                            matching CO-series metric (e.g., CCO perception of AUM capacity) if available.</div>
+                    </div>
+
+                    <div class="filter-group">
+                        <div class="filter-label">Module Selector</div>
+                        <label class="rail-checkbox"><input type="checkbox" checked> R-1 · Firm Profile</label>
+                        <label class="rail-checkbox"><input type="checkbox" checked> R-2 · Compliance</label>
+                        <label class="rail-checkbox"><input type="checkbox" checked> R-4 · AI & Automation</label>
+                        <label class="rail-checkbox"><input type="checkbox" checked> CO-1 · Operator Profile</label>
+                        <label class="rail-checkbox"><input type="checkbox"> CO-2 · Exam Management</label>
+                    </div>
+
+                    <div class="filter-group">
+                        <div class="filter-label">Chart Type</div>
+                        <div class="chart-icons">
+                            <div class="c-icon active" title="Bar Chart">📊</div>
+                            <div class="c-icon" title="Line Chart">📈</div>
+                            <div class="c-icon" title="Radar Chart">🕸️</div>
+                            <div class="c-icon" title="Scatter Plot">⚬</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CANVAS AREA -->
+                <div class="canvas-area">
+                    <div class="grid-2x2">
+                        <div class="card" id="card-1">
+                            <div class="card-title">
+                                <span>R-1 Context</span>
+                                <button class="export-btn"
+                                    onclick="AtlasExport.toCSV('chart1','r1-context')">Export</button>
+                            </div>
+                            <div class="chart-area"><canvas id="chart1"></canvas></div>
+                        </div>
+                        <div class="card" id="card-2">
+                            <div class="card-title">
+                                <span>R-2 Alignment</span>
+                                <button class="export-btn"
+                                    onclick="AtlasExport.toCSV('chart2','r2-align')">Export</button>
+                            </div>
+                            <div class="chart-area"><canvas id="chart2"></canvas></div>
+                        </div>
+                        <div class="card" id="card-3">
+                            <div class="card-title">
+                                <span>R-4 AI Impact</span>
+                                <button class="export-btn" onclick="AtlasExport.toCSV('chart3','r4-ai')">Export</button>
+                            </div>
+                            <div class="chart-area"><canvas id="chart3"></canvas></div>
+                        </div>
+                        <div class="card" id="card-4">
+                            <div class="card-title">
+                                <span>CO-1 Operator View</span>
+                                <button class="export-btn"
+                                    onclick="AtlasExport.toCSV('chart4','co1-view')">Export</button>
+                            </div>
+                            <div class="chart-area"><canvas id="chart4"></canvas></div>
+                        </div>
+                    </div>
+
+                    <div class="insight-summary">
+                        <div style="font-size:24px;color:#60A5FA;line-height:1">✦</div>
+                        <div>
+                            <div style="font-weight:600;font-size:14px;color:var(--text-primary);margin-bottom:4px">
+                                Auto-Generated Insight</div>
+                            <div id="insightBlurbText"
+                                style="font-size:13px;color:var(--text-secondary);line-height:1.5">
+                                OC firms lead peers by 23% in AUM-per-advisor efficiency. Your firm sits at the 72nd
+                                percentile — above segment median but below top quartile.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="atlas-cmd"
+        style="display:none;position:fixed;inset:0;z-index:10000;align-items:flex-start;justify-content:center;padding-top:15vh;">
+        <div id="atlas-cmd-overlay"
+            style="position:absolute;inset:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(4px)"></div>
+        <div
+            style="position:relative;width:560px;background:#111827;border:1px solid rgba(255,255,255,0.12);border-radius:14px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.6)">
+            <div
+                style="display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,0.07)">
+                <span style="color:#475569;font-size:16px">⌘</span>
+                <input id="atlas-cmd-input" type="text" placeholder="Search modules, reports, pages…"
+                    style="flex:1;background:transparent;border:none;outline:none;color:#F1F5F9;font-family:'DM Sans',sans-serif;font-size:14px"
+                    autocomplete="off" />
+            </div>
+            <div id="atlas-cmd-list" style="max-height:320px;overflow-y:auto;padding:8px"></div>
+        </div>
+    </div>
+
+    <script>
+        // JS Logic Inlined
+        const SEG = { oc: '#2563EB', ecco: '#16A34A', agg: '#D97706', tamp: '#7C3AED' };
+
+        Chart.defaults.color = '#475569';
+        Chart.defaults.borderColor = 'rgba(255,255,255,0.06)';
+        Chart.defaults.font.family = "'DM Sans', system-ui, sans-serif";
+        Chart.defaults.font.size = 11;
+
+        const darkTooltip = {
+            backgroundColor: '#1A2638', borderColor: 'rgba(255,255,255,0.12)', borderWidth: 1,
+            titleColor: '#F1F5F9', bodyColor: '#94A3B8', padding: 12, cornerRadius: 8, displayColors: true,
+            usePointStyle: true,
+            callbacks: {
+                title: (items) => `Period: ${items[0].label}`,
+                label: (ctx) => `  ${ctx.dataset.label}: ${typeof ctx.raw === 'number' ? ctx.raw.toFixed(1) : ctx.raw}`,
+                afterBody: () => ['', '  Hover a dot for firm-level detail']
+            }
+        };
+
+        const AtlasSegmentState = {
+            mode: 'within', charts: new Map(),
+            setMode(newMode) { this.mode = newMode; this.notifyAll(); },
+            register(id, chart, config) { this.charts.set(id, { chart, config }); },
+            notifyAll() {
+                document.querySelectorAll('.chart-area canvas').forEach(c => c.style.opacity = '0');
+                setTimeout(() => {
+                    this.charts.forEach(({ chart, config }) => {
+                        chart.data.datasets = this.mode === 'within' ? config.withinSegment : config.crossSegment;
+                        // Retain CO overlay if toggle is on
+                        if (document.getElementById('coToggle').checked && config.coOverlay) {
+                            chart.data.datasets = [...chart.data.datasets, config.coOverlay];
+                        }
+                        if (chart.options.scales?.y) { chart.options.scales.y.min = undefined; chart.options.scales.y.max = undefined; }
+                        chart.update('active');
+                    });
+                    const pill = document.querySelector('.segment-mode-label');
+                    if (pill) pill.textContent = this.mode === 'within' ? 'Within Segment — OC' : 'Cross-Segment — All 4';
+                    document.querySelectorAll('.chart-area canvas').forEach(c => c.style.opacity = '1');
+                }, 220);
+            }
+        };
+
+        document.querySelectorAll('.seg-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                AtlasSegmentState.setMode(this.dataset.mode);
+            });
+        });
+
+        const AtlasPopover = {
+            el: null,
+            show({ x, y, title, lines }) {
+                if (!this.el) {
+                    this.el = document.createElement('div');
+                    this.el.style.cssText = `position:fixed; z-index:9999; pointer-events:none; background:#1A2638; border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:14px 16px; min-width:200px; box-shadow:0 8px 32px rgba(0,0,0,0.5); font-family:'DM Sans',sans-serif; font-size:12px; transition:0.15s ease;`;
+                    document.body.appendChild(this.el);
+                }
+                this.el.innerHTML = `<div style="color:#F1F5F9;font-weight:600;margin-bottom:8px;font-size:13px">${title}</div>` + lines.map(l => `<div style="display:flex;justify-content:space-between;gap:16px;margin-bottom:4px"><span style="color:#475569">${l.label}</span><span style="color:#94A3B8">${l.value}</span></div>`).join('');
+                this.el.style.left = `${Math.min(x + 12, window.innerWidth - 240)}px`;
+                this.el.style.top = `${Math.min(y - 20, window.innerHeight - 180)}px`;
+                this.el.style.opacity = '1';
+                clearTimeout(this._hide);
+                this._hide = setTimeout(() => { this.el.style.opacity = '0'; }, 4000);
+            }
+        };
+        document.addEventListener('click', () => { if (AtlasPopover.el) AtlasPopover.el.style.opacity = '0' });
+
+        const AtlasExport = {
+            toCSV(chartId, filename) {
+                const entry = AtlasSegmentState.charts.get(chartId);
+                if (!entry) return;
+                const csv = [['Period', ...entry.chart.data.datasets.map(d => d.label)].join(',')];
+                entry.chart.data.labels.forEach((l, i) => csv.push([l, ...entry.chart.data.datasets.map(d => d.data[i] || '')].join(',')));
+                const url = URL.createObjectURL(new Blob([csv.join('\\n')], { type: 'text/csv' }));
+                const a = document.createElement('a'); a.href = url; a.download = `${filename}.csv`; a.click();
+            }
+        };
+
+        const AtlasCommandPalette = {
+            items: [
+                { label: 'Dashboard', path: 'index.html', icon: '⬡', tag: 'Home' },
+                { label: 'Insights Explorer', path: 'atlas-insights-explorer.html', icon: '✦', tag: 'New' }
+            ],
+            open() { document.getElementById('atlas-cmd').style.display = 'flex'; },
+            close() { document.getElementById('atlas-cmd').style.display = 'none'; }
+        };
+        document.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); AtlasCommandPalette.open(); } if (e.key === 'Escape') AtlasCommandPalette.close(); });
+
+        document.getElementById('coToggle').addEventListener('change', () => AtlasSegmentState.notifyAll());
+
+        const INSIGHT_BLURBS = {
+            'AUM Per Advisor': 'OC firms lead peers by 23% in AUM-per-advisor efficiency. Your firm sits at the 72nd percentile — above segment median but below top quartile.',
+            'Compliance Cost Ratio': 'Compliance costs as a % of revenue are declining across all segments. TAMP-affiliated firms show the steepest reduction (-18% YoY).',
+            'Exam Deficiency Rate': 'Firms using embedded CCO models show 34% fewer exam deficiencies than those using aggregator-provided compliance.',
+            'default': 'Select modules and a metric to surface cross-platform intelligence patterns.'
+        };
+
+        document.getElementById('metricSelector').addEventListener('change', (e) => {
+            const blurb = INSIGHT_BLURBS[e.target.value] || INSIGHT_BLURBS['default'];
+            document.getElementById('insightBlurbText').textContent = blurb;
+        });
+
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('click', function (e) {
+                if (e.target.closest('.export-btn')) return;
+                if (this.classList.contains('expanded')) {
+                    this.style.position = ''; this.style.inset = ''; this.style.zIndex = '';
+                    this.classList.remove('expanded');
+                } else {
+                    this.style.position = 'absolute'; this.style.inset = '20px'; this.style.zIndex = '100';
+                    this.classList.add('expanded');
+                }
+                Object.values(Chart.instances).forEach(c => c.resize());
+            });
+        });
+
+        const mockConf = {
+            withinSegment: [
+                { label: 'OC', data: [12, 19, 15, 22], borderColor: SEG.oc, backgroundColor: 'rgba(37,99,235,0.1)', fill: true, tension: 0.3 },
+                { label: 'Your Firm', data: [null, 18, null, null], pointBackgroundColor: '#fff', pointBorderColor: SEG.oc, pointRadius: 6 }
+            ],
+            crossSegment: [
+                { label: 'OC', data: [12, 19, 15, 22], borderColor: SEG.oc, tension: 0.3 },
+                { label: 'eCCO', data: [8, 15, 12, 18], borderColor: SEG.ecco, tension: 0.3 },
+                { label: 'AGG', data: [15, 22, 18, 25], borderColor: SEG.agg, tension: 0.3 },
+                { label: 'TAMP', data: [10, 12, 15, 19], borderColor: SEG.tamp, tension: 0.3 }
+            ],
+            coOverlay: { label: 'CO Insight', data: [11, 18, 16, 21], borderColor: '#BE185D', borderDash: [5, 5], tension: 0.3 }
+        };
+
+        ['chart1', 'chart2', 'chart3', 'chart4'].forEach(id => {
+            const types = { chart1: 'bar', chart2: 'line', chart3: 'radar', chart4: 'scatter' };
+            const ch = new Chart(document.getElementById(id), {
+                type: types[id],
+                data: { labels: ['Q1', 'Q2', 'Q3', 'Q4'], datasets: mockConf.withinSegment },
+                options: {
+                    responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: darkTooltip },
+                    onClick: (e, elements, chart) => {
+                        if (!elements.length) return;
+                        AtlasPopover.show({ x: e.native.x, y: e.native.y, title: 'Detail', lines: [{ label: 'Value', value: chart.data.datasets[elements[0].datasetIndex].data[elements[0].index] }] });
+                    }
+                }
+            });
+            AtlasSegmentState.register(id, ch, mockConf);
+        });
+
+        document.getElementById('tier-banner-container').innerHTML = `<div class="tier-banner"><div class="tier-badge tier-2">Tier 2</div><div class="tier-progress-wrap"><div class="tier-progress-bar" style="width:67%"></div></div><span class="tier-note">67 of 100</span></div>`;
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATLAS INTELLIGENCE — Dashboard</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300..700&display=swap"
+    rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles-enhanced.css">
+</head>
+
+<body>
+  <div class="app-container shell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-hex"></div>
+        <div>
+          <div class="logo-atlas">ATLAS</div>
+          <div class="logo-intelligence">Intelligence</div>
+        </div>
+      </div>
+
+      <nav class="nav-wrap">
+        <a class="nav-link active" href="index.html"><span class="dot"></span> Dashboard</a>
+
+        <div class="nav-section-label">Market Intelligence</div>
+        <a class="nav-link" href="market-intelligence.html"><span class="dot"></span> Sentiment Index</a>
+        <a class="nav-link sub-item" href="market-intelligence.html#hub">Intelligence Hub</a>
+        <a class="nav-link sub-item" href="market-intelligence.html#cross">Cross-Segment Insights</a>
+        <a class="nav-link sub-item" href="atlas-insights-explorer.html">Insights Explorer</a>
+
+        <div class="nav-section-label">Firm Benchmarks</div>
+        <a class="nav-link" href="firm-benchmarks.html"><span class="dot"></span> Firm Profile (R-1)</a>
+        <a class="nav-link sub-item" href="firm-benchmarks.html#r2">Compliance (R-2)</a>
+        <a class="nav-link sub-item" href="firm-benchmarks.html#r3">Technology (R-3)</a>
+        <a class="nav-link sub-item" href="firm-benchmarks.html#r4">AI & Automation (R-4)</a>
+        <a class="nav-link sub-item" href="firm-benchmarks.html#r5">Staffing & Succession (R-5)</a>
+        <a class="nav-link sub-item" href="firm-benchmarks.html#r6">Revenue Strategy (R-6)</a>
+        <a class="nav-link sub-item" href="firm-benchmarks.html#r7">Investments (R-7)</a>
+        <a class="nav-link sub-item" href="firm-benchmarks.html#r8">Client & Growth (R-8)</a>
+        <a class="nav-link sub-item" href="firm-benchmarks.html#r9">Wealth Transfer (R-9)</a>
+        <a class="nav-link sub-item" href="firm-benchmarks.html#r10">Macro Outlook (R-10)</a>
+        <a class="nav-link sub-item" href="firm-benchmarks.html#r11">Strategic Outlook (R-11)</a>
+
+        <div class="nav-section-label">Compliance Practice</div>
+        <a class="nav-link" href="compliance-practice.html"><span class="dot"></span> Operator Profile (CO-1)</a>
+        <a class="nav-link sub-item" href="compliance-practice.html#co2">Exam Management (CO-2)</a>
+        <a class="nav-link sub-item" href="compliance-practice.html#co3">Policy & Supervision (CO-3)</a>
+        <a class="nav-link sub-item" href="compliance-practice.html#co4">AI Governance (CO-4)</a>
+        <a class="nav-link sub-item" href="compliance-practice.html#co5">Practice Economics (CO-5)</a>
+        <a class="nav-link sub-item" href="compliance-practice.html#co6">Marketing & Reg BI (CO-6)</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="viewing-as-label">VIEWING AS</div>
+        <div class="viewing-as-value">Advisor OC</div>
+        <div class="viewing-as-meta">HNW | $500M–$1B | n=47</div>
+      </div>
+    </aside>
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-title">Dashboard</div>
+      <div class="topbar-right">
+        <div class="segment-pill" role="group" aria-label="Segment view toggle">
+          <button class="seg-btn active" data-mode="within" aria-pressed="true">
+            Within Segment
+          </button>
+          <button class="seg-btn" data-mode="cross" aria-pressed="false">
+            Cross-Segment
+          </button>
+        </div>
+        <span class="segment-mode-label" aria-live="polite">Within Segment — OC</span>
+
+        <div id="tier-banner-container"></div>
+        <div class="chip">Last refreshed: Jan 1, 2026</div>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <main class="main">
+      <div class="hero">
+        <h1 class="hero-headline">The Intelligence Layer for Wealth Management</h1>
+        <p class="page-section-sub" style="font-size: 16px; margin-top: 12px; max-width: 800px;">Track industry shifts,
+          pricing dynamics, and operational benchmarks. Make informed strategic decisions with proprietary data trusted
+          by leading advisory firms.</p>
+      </div>
+
+      <!-- ATLAS BENCHMARK SCORE -->
+      <div class="benchmark-card card">
+        <div class="benchmark-inner">
+          <div class="card-header" style="margin-bottom:0px;">
+            <div>
+              <div class="card-title">Atlas Benchmark Score</div>
+              <div class="card-sub">Your percentile rank and competitive position</div>
+            </div>
+          </div>
+          <div style="margin-top:24px;">
+            <div style="font-size: 64px; font-weight: 800; color: var(--blue); line-height: 1; margin-bottom: 12px;">72
+            </div>
+            <p style="font-size: 14px; color: var(--text-primary); margin-bottom: 24px;">
+              You are in the <strong>top 28%</strong> of Outsourced Compliance firms at your AUM tier
+            </p>
+            <div style="display: flex; gap: 24px;">
+              <div>
+                <div
+                  style="font-size: 11px; color: var(--text-tertiary); text-transform:uppercase; font-weight:600; margin-bottom:4px;">
+                  Segment</div>
+                <div style="font-size: 14px; font-weight: 500; color: var(--text-primary);">OC | $500M–$1B</div>
+              </div>
+              <div>
+                <div
+                  style="font-size: 11px; color: var(--text-tertiary); text-transform:uppercase; font-weight:600; margin-bottom:4px;">
+                  Cohort Size</div>
+                <div style="font-size: 14px; font-weight: 500; color: var(--text-primary);">47 firms</div>
+              </div>
+            </div>
+
+            <div
+              style="display:flex;align-items:center;gap:12px;margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.06)">
+              <div id="benchmark-spark"></div>
+              <div>
+                <div style="font-size:11px;color:#94A3B8">Quartile movement</div>
+                <div style="font-size:12px;color:#22C55E;font-weight:600">↑ +14 pts this year</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="benchmark-rank">
+          <canvas id="gaugeChart" style="max-width: 220px;"></canvas>
+        </div>
+      </div>
+
+      <!-- FIRM SNAPSHOT -->
+      <div class="card" style="margin-bottom: 24px;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Firm Snapshot</div>
+            <div class="card-sub">Your firm's key metrics compared to peer segment</div>
+          </div>
+        </div>
+        <div class="grid-4">
+          <div class="stat-tile">
+            <div class="stat-label">AUM Tier</div>
+            <div class="stat-value" style="font-size: 20px;">$500M–$1B</div>
+            <div class="stat-peer">Peer: $500M–$1B</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Revenue per Advisor</div>
+            <div class="stat-value" style="font-size: 20px;">$620K</div>
+            <div class="stat-peer"><span class="stat-trend up">↑</span> Peer: $590K</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">AI Adoption</div>
+            <div class="stat-value" style="font-size: 20px;">Evaluating</div>
+            <div class="stat-peer">Peer: Evaluating</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Compliance Confidence</div>
+            <div class="stat-value" style="font-size: 20px;">Moderate</div>
+            <div class="stat-peer">Peer: Moderate</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Tech Integration</div>
+            <div class="stat-value" style="font-size: 20px;">Good</div>
+            <div class="stat-peer"><span class="stat-trend up">↑</span> Peer: Fair</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Strategic Priority</div>
+            <div class="stat-value" style="font-size: 20px;">Growth</div>
+            <div class="stat-peer">Peer: Growth</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">5-Year Confidence</div>
+            <div class="stat-value" style="font-size: 20px;">High</div>
+            <div class="stat-peer"><span class="stat-trend up">↑</span> Peer: Moderate</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Compliance Model</div>
+            <div class="stat-value" style="font-size: 18px;">Outsourced CCO</div>
+            <div class="stat-peer">Primary model</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMPLIANCE COST ANALYSIS -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Compliance Cost Analysis</div>
+            <div class="card-sub">Compliance costs as percentage of revenue by model</div>
+          </div>
+          <button class="export-btn" onclick="AtlasExport.toCSV('costCurveChart','cost-curve')"
+            title="Export chart data as CSV" aria-label="Export data">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span style="margin-left:6px;font-size:12px;">Export</span>
+          </button>
+        </div>
+        <div>
+          <div class="chart-area" style="height:320px;">
+            <canvas id="costCurveChart"></canvas>
+          </div>
+          <div class="chart-legend" data-legend-for="costCurveChart"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- TICKER -->
+    <footer class="ticker">
+      <div class="ticker-content" style="padding-left: 100%;">
+        <span>SOC 2 COMPLIANT</span><span style="color:var(--border-focus); margin: 0 16px;">•</span>
+        <span>4 COMPLIANCE SEGMENTS</span><span style="color:var(--border-focus); margin: 0 16px;">•</span>
+        <span>2,400+ FIRMS TRACKED</span><span style="color:var(--border-focus); margin: 0 16px;">•</span>
+        <span>Q1 2026 SENTIMENT INDEX: 61</span><span style="color:var(--border-focus); margin: 0 16px;">•</span>
+        <span>11 BENCHMARK MODULES</span><span style="color:var(--border-focus); margin: 0 16px;">•</span>
+        <span>QUARTERLY PUBLICATION CYCLE</span><span style="color:var(--border-focus); margin: 0 16px;">•</span>
+        <span>ADVISOR SENTIMENT UP 3pts Q4→Q1</span><span style="color:var(--border-focus); margin: 0 16px;">•</span>
+        <span>SOC 2 COMPLIANT</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- COMMAND PALETTE -->
+  <div id="atlas-cmd" style="display:none;position:fixed;inset:0;z-index:10000;
+    align-items:flex-start;justify-content:center;padding-top:15vh;">
+    <div id="atlas-cmd-overlay" style="position:absolute;inset:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(4px)">
+    </div>
+    <div style="position:relative;width:560px;background:#111827;border:1px solid rgba(255,255,255,0.12);
+      border-radius:14px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.6)">
+      <div
+        style="display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,0.07)">
+        <span style="color:#475569;font-size:16px">⌘</span>
+        <input id="atlas-cmd-input" type="text" placeholder="Search modules, reports, pages…" style="flex:1;background:transparent;border:none;outline:none;
+            color:#F1F5F9;font-family:'DM Sans',sans-serif;font-size:14px" autocomplete="off" />
+        <kbd style="color:#475569;font-size:11px;background:#1A2638;padding:2px 6px;border-radius:4px">ESC</kbd>
+      </div>
+      <div id="atlas-cmd-list" style="max-height:320px;overflow-y:auto;padding:8px"></div>
+      <div style="padding:10px 16px;border-top:1px solid rgba(255,255,255,0.05);
+        font-size:11px;color:#475569;display:flex;gap:16px">
+        <span>↑↓ navigate</span><span>↵ open</span><span>⌘K toggle</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="app-enhanced.js"></script>
+  <script>
+    // Gauge Chart
+    const gaugeCtx = document.getElementById('gaugeChart');
+    if (gaugeCtx) {
+      new Chart(gaugeCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Your Position', 'Remaining'],
+          datasets: [{
+            data: [72, 28],
+            backgroundColor: ['#2563EB', '#1A2638'],
+            borderColor: '#111827',
+            borderWidth: 2,
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip: enhancedTooltip }
+        }
+      });
+    }
+
+    // Cost Curve Chart (with new Segment Toggle implementation)
+    const costCurveCtx = document.getElementById('costCurveChart');
+    if (costCurveCtx) {
+      const costCurveChart = new Chart(costCurveCtx, {
+        type: 'line',
+        data: {
+          labels: ['<$100M', '$100M–$500M', '$500M–$1B', '$1B–$5B', '$5B+'],
+          datasets: []
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: enhancedTooltip
+          },
+          onClick: enhancedOnClick,
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: { color: '#9CA3AF', font: { size: 12, weight: '500' }, callback: v => v.toFixed(1) + '%' },
+              grid: { color: 'rgba(255, 255, 255, 0.05)' }
+            },
+            x: {
+              ticks: { color: '#9CA3AF', font: { size: 12, weight: '500' } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+
+      AtlasSegmentState.register('costCurveChart', costCurveChart, {
+        withinSegment: [
+          {
+            label: 'OC',
+            data: [4.8, 3.8, 2.9, 2.2, 1.7],
+            borderColor: '#2563EB',
+            backgroundColor: 'rgba(37,99,235,0.08)',
+            borderWidth: 2.5,
+            tension: 0.35,
+            fill: true,
+            pointRadius: 4,
+            pointBackgroundColor: '#2563EB',
+            pointHoverRadius: 7
+          },
+          {
+            label: 'Peer Median',
+            data: [5.1, 4.0, 3.1, 2.4, 2.0],
+            borderColor: 'rgba(148,163,184,0.50)',
+            borderDash: [6, 3],
+            borderWidth: 1.5,
+            pointRadius: 0,
+            fill: false
+          },
+          {
+            label: 'Your Firm',
+            data: [null, null, 2.9, null, null],
+            pointBackgroundColor: '#fff',
+            pointBorderColor: '#2563EB',
+            pointBorderWidth: 2.5,
+            pointRadius: 8,
+            showLine: false,
+            pointHoverRadius: 10
+          }
+        ],
+        crossSegment: [
+          { label: 'OC', data: [4.8, 3.8, 2.9, 2.2, 1.7], borderColor: '#2563EB', backgroundColor: 'rgba(37,99,235,0.06)', borderWidth: 2, tension: 0.35, fill: true, pointRadius: 3 },
+          { label: 'eCCO', data: [7.1, 5.2, 3.4, 2.1, 1.5], borderColor: '#16A34A', backgroundColor: 'rgba(22,163,74,0.06)', borderWidth: 2, tension: 0.35, fill: true, pointRadius: 3 },
+          { label: 'AGG', data: [2.2, 1.9, 1.6, 1.4, 1.2], borderColor: '#D97706', backgroundColor: 'rgba(217,119,6,0.06)', borderWidth: 2, tension: 0.35, fill: true, pointRadius: 3 },
+          { label: 'TAMP', data: [2.5, 2.1, 1.8, 1.5, 1.3], borderColor: '#7C3AED', backgroundColor: 'rgba(124,58,237,0.06)', borderWidth: 2, tension: 0.35, fill: true, pointRadius: 3 },
+          {
+            label: 'Peer Median (All)',
+            data: [4.15, 3.25, 2.42, 1.8, 1.42],
+            borderColor: 'rgba(148,163,184,0.40)',
+            borderDash: [6, 3],
+            borderWidth: 1.5,
+            pointRadius: 0,
+            fill: false
+          },
+          {
+            label: 'Your Firm',
+            data: [null, null, 2.9, null, null],
+            pointBackgroundColor: '#fff',
+            pointBorderColor: '#2563EB',
+            pointBorderWidth: 2.5,
+            pointRadius: 8,
+            showLine: false,
+            pointHoverRadius: 10
+          }
+        ]
+      });
+    }
+
+    // Initialize specifics for this page after DOM load
+    document.addEventListener('DOMContentLoaded', () => {
+      AtlasConfidenceTier.render('tier-banner-container');
+      renderBenchmarkSparkline('benchmark-spark', [58, 61, 59, 63, 67, 72], '#2563EB');
+      AtlasSegmentState.setMode('within');
+    });
+  </script>
+</body>
+
+</html>

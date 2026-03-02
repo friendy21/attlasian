@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATLAS INTELLIGENCE — Firm Benchmarks</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-mark">A</div>
+        <div class="logo-text">
+          <div class="logo-name">ATLAS</div>
+          <div class="logo-sub">Intelligence</div>
+        </div>
+      </div>
+
+      <nav>
+        <a class="nav-item" href="index.html">Dashboard</a>
+
+        <div class="nav-header">Market Intelligence</div>
+        <a class="nav-item" href="market-intelligence.html">Sentiment Index</a>
+        <a class="nav-item" href="market-intelligence.html#hub">Intelligence Hub</a>
+        <a class="nav-item" href="market-intelligence.html#cross">Cross-Segment Insights</a>
+
+        <div class="nav-header">Firm Benchmarks</div>
+        <div class="nav-item active" href="firm-benchmarks.html">Firm Profile (R-1)</div>
+        <a class="nav-item" href="#r2">Compliance (R-2)</a>
+        <a class="nav-item" href="#r3">Technology (R-3)</a>
+        <a class="nav-item" href="#r4">AI & Automation (R-4)</a>
+        <a class="nav-item" href="#r5">Staffing & Succession (R-5)</a>
+        <a class="nav-item" href="#r6">Revenue Strategy (R-6)</a>
+        <a class="nav-item" href="#r7">Investments (R-7)</a>
+        <a class="nav-item" href="#r8">Client & Growth (R-8)</a>
+        <a class="nav-item" href="#r9">Wealth Transfer (R-9)</a>
+        <a class="nav-item" href="#r10">Macro Outlook (R-10)</a>
+        <a class="nav-item" href="#r11">Strategic Outlook (R-11)</a>
+
+        <div class="nav-header">Compliance Practice</div>
+        <a class="nav-item" href="compliance-practice.html">Operator Profile (CO-1)</a>
+        <a class="nav-item" href="compliance-practice.html#co2">Exam Management (CO-2)</a>
+        <a class="nav-item" href="compliance-practice.html#co3">Policy & Supervision (CO-3)</a>
+        <a class="nav-item" href="compliance-practice.html#co4">AI Governance (CO-4)</a>
+        <a class="nav-item" href="compliance-practice.html#co5">Practice Economics (CO-5)</a>
+        <a class="nav-item" href="compliance-practice.html#co6">Marketing & Reg BI (CO-6)</a>
+      </nav>
+
+      <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border-color); font-size: 12px; color: var(--text-secondary);">
+        <div style="font-weight: 700; margin-bottom: 8px;">Viewing as:</div>
+        <div>Outsourced Compliance</div>
+        <div style="font-size: 11px; margin-top: 4px;">HNW | $500M–$1B | n=47</div>
+      </div>
+    </aside>
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">Firm Benchmarks</div>
+      <div style="display: flex; align-items: center; gap: 24px;">
+        <div class="toggle-pill">
+          <button class="toggle-btn active" onclick="toggleSegment('within')">Within Segment</button>
+          <button class="toggle-btn" onclick="toggleSegment('cross')">Cross-Segment View</button>
+        </div>
+        <div class="badge">Tier 2 — Developing</div>
+        <div class="badge">Last refreshed: Jan 1, 2026</div>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <main class="content">
+      <!-- R-1: FIRM PROFILE -->
+      <div class="page-title">Firm Profile & Benchmarks</div>
+      <p class="page-subtitle">Comprehensive firm-level metrics and competitive positioning across 11 benchmark modules</p>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">R-1: Firm Profile Overview</div>
+            <div class="card-subtitle">Your firm's core characteristics and positioning</div>
+          </div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total AUM</div>
+            <div class="stat-value">$500M</div>
+            <div class="stat-peer">Peer: $450M</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Advisors</div>
+            <div class="stat-value">24</div>
+            <div class="stat-peer">Peer: 22</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Avg Client AUM</div>
+            <div class="stat-value">$403K</div>
+            <div class="stat-peer">Peer: $410K</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Clients</div>
+            <div class="stat-value">1,240</div>
+            <div class="stat-peer">Peer: 1,100</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Founded</div>
+            <div class="stat-value" style="font-size: 18px;">1998</div>
+            <div class="stat-peer">28 years in business</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Ownership</div>
+            <div class="stat-value" style="font-size: 16px;">Founder-led</div>
+            <div class="stat-peer">Independent</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- R-2: COMPLIANCE -->
+      <div id="r2">
+        <div class="page-title" style="margin-top: 48px;">Compliance Benchmarks</div>
+        <p class="page-subtitle">Regulatory compliance metrics, exam outcomes, and CCO resource allocation</p>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">R-2: Exam Outcome Distribution</div>
+              <div class="card-subtitle">Regulatory exam results across your segment</div>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <div class="chart-title">Exam Outcomes — Last 12 Months</div>
+            <div class="chart-container">
+              <canvas id="examOutcomeChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">CCO Resource Allocation</div>
+              <div class="card-subtitle">Your firm vs. peer average</div>
+            </div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-label">CCO FTE</div>
+              <div class="stat-value">1.5</div>
+              <div class="stat-peer">Peer: 1.2 FTE</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Compliance Budget</div>
+              <div class="stat-value">$280K</div>
+              <div class="stat-peer">Peer: $250K</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Compliance/Revenue</div>
+              <div class="stat-value">2.8%</div>
+              <div class="stat-peer">Peer: 3.1%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Exam Pass Rate</div>
+              <div class="stat-value">94%</div>
+              <div class="stat-peer">Peer: 91%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- R-3: TECHNOLOGY -->
+      <div id="r3">
+        <div class="page-title" style="margin-top: 48px;">Technology Benchmarks</div>
+        <p class="page-subtitle">Tech stack assessment, vendor satisfaction, and modernization status</p>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">R-3: Tech Stack Modernization</div>
+              <div class="card-subtitle">Your firm's technology maturity vs. peers</div>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <div class="chart-title">Technology Modernization Index</div>
+            <div class="chart-container">
+              <canvas id="techModernizationChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Technology Investment</div>
+              <div class="card-subtitle">Annual IT spending and allocation</div>
+            </div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-label">Annual IT Budget</div>
+              <div class="stat-value">$420K</div>
+              <div class="stat-peer">Peer: $380K</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">IT/Revenue %</div>
+              <div class="stat-value">4.2%</div>
+              <div class="stat-peer">Peer: 3.8%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Cloud Adoption</div>
+              <div class="stat-value">78%</div>
+              <div class="stat-peer">Peer: 72%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">API Integration</div>
+              <div class="stat-value" style="font-size: 18px;">High</div>
+              <div class="stat-peer">Peer: Medium</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- R-4: AI & AUTOMATION -->
+      <div id="r4">
+        <div class="page-title" style="margin-top: 48px;">AI & Automation Benchmarks</div>
+        <p class="page-subtitle">AI adoption maturity, automation investment, and governance frameworks</p>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">R-4: AI Adoption Maturity</div>
+              <div class="card-subtitle">Your firm's AI readiness vs. segment leaders</div>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <div class="chart-title">AI Adoption Maturity Curve</div>
+            <div class="chart-container">
+              <canvas id="aiMaturityChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">AI Investment & Governance</div>
+              <div class="card-subtitle">Budget allocation and governance readiness</div>
+            </div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-label">AI Budget (Annual)</div>
+              <div class="stat-value">$85K</div>
+              <div class="stat-peer">Peer: $65K</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">AI Governance</div>
+              <div class="stat-value" style="font-size: 18px;">Developing</div>
+              <div class="stat-peer">Peer: Developing</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Staff AI Training</div>
+              <div class="stat-value">62%</div>
+              <div class="stat-peer">Peer: 48%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">AI Risk Assessment</div>
+              <div class="stat-value" style="font-size: 18px;">Complete</div>
+              <div class="stat-peer">Peer: In Progress</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- R-5: STAFFING & SUCCESSION -->
+      <div id="r5">
+        <div class="page-title" style="margin-top: 48px;">Staffing & Succession Benchmarks</div>
+        <p class="page-subtitle">Team composition, advisor retention, and succession planning</p>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">R-5: Advisor Metrics</div>
+              <div class="card-subtitle">Your firm's advisor base vs. peer segment</div>
+            </div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-label">Total Advisors</div>
+              <div class="stat-value">24</div>
+              <div class="stat-peer">Peer: 22</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Advisor Retention</div>
+              <div class="stat-value">96%</div>
+              <div class="stat-peer">Peer: 93%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Avg Advisor Age</div>
+              <div class="stat-value">48</div>
+              <div class="stat-peer">Peer: 50</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Succession Plan</div>
+              <div class="stat-value" style="font-size: 18px;">Complete</div>
+              <div class="stat-peer">Peer: Partial</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Advisor Age Distribution</div>
+              <div class="card-subtitle">Succession planning readiness</div>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <div class="chart-title">Advisor Age Cohorts</div>
+            <div class="chart-container" style="height: 250px;">
+              <canvas id="advisorAgeChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- R-6: REVENUE STRATEGY -->
+      <div id="r6">
+        <div class="page-title" style="margin-top: 48px;">Revenue Strategy Benchmarks</div>
+        <p class="page-subtitle">Fee structures, payout rates, and revenue diversification</p>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">R-6: Revenue Metrics</div>
+              <div class="card-subtitle">Your firm's revenue performance vs. peers</div>
+            </div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-label">Total Revenue</div>
+              <div class="stat-value">$10.0M</div>
+              <div class="stat-peer">Peer: $9.2M</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Revenue/Advisor</div>
+              <div class="stat-value">$620K</div>
+              <div class="stat-peer">Peer: $590K</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Avg Fee Rate</div>
+              <div class="stat-value">0.95%</div>
+              <div class="stat-peer">Peer: 1.02%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Revenue Growth</div>
+              <div class="stat-value">7.2%</div>
+              <div class="stat-peer">Peer: 5.8%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Fee Schedule Analysis</div>
+              <div class="card-subtitle">Your tiered fee structure vs. market</div>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <div class="chart-title">Fee Rate by AUM Tier</div>
+            <div class="chart-container">
+              <canvas id="feeScheduleChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- R-7: INVESTMENTS -->
+      <div id="r7">
+        <div class="page-title" style="margin-top: 48px;">Investment Management Benchmarks</div>
+        <p class="page-subtitle">Investment management practices, discretionary assets, and performance</p>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">R-7: Discretionary Assets</div>
+              <div class="card-subtitle">Your firm's discretionary AUM vs. peers</div>
+            </div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-label">Discretionary AUM</div>
+              <div class="stat-value">$450M</div>
+              <div class="stat-peer">Peer: $380M</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">% of Total AUM</div>
+              <div class="stat-value">90%</div>
+              <div class="stat-peer">Peer: 85%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">1-Yr Performance</div>
+              <div class="stat-value">8.2%</div>
+              <div class="stat-peer">Benchmark: 7.9%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Outperformance</div>
+              <div class="stat-value" style="color: var(--seg-ecco);">+0.3%</div>
+              <div class="stat-peer">Above benchmark</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Performance vs. Benchmarks</div>
+              <div class="card-subtitle">3-year rolling performance analysis</div>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <div class="chart-title">Performance vs. Benchmarks (3-Year)</div>
+            <div class="chart-container">
+              <canvas id="performanceChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- R-8: CLIENT & GROWTH -->
+      <div id="r8">
+        <div class="page-title" style="margin-top: 48px;">Client & Growth Benchmarks</div>
+        <p class="page-subtitle">Client acquisition, retention rates, and organic growth metrics</p>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">R-8: Client Growth Metrics</div>
+              <div class="card-subtitle">Your firm's client acquisition and retention</div>
+            </div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-label">Total Clients</div>
+              <div class="stat-value">1,240</div>
+              <div class="stat-peer">Peer: 1,100</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Client Retention</div>
+              <div class="stat-value">97%</div>
+              <div class="stat-peer">Peer: 95%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">New Clients (Annual)</div>
+              <div class="stat-value">145</div>
+              <div class="stat-peer">Peer: 120</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Client Acquisition Cost</div>
+              <div class="stat-value">$3.2K</div>
+              <div class="stat-peer">Peer: $3.8K</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Client Growth Trajectory</div>
+              <div class="card-subtitle">3-year client acquisition and attrition trends</div>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <div class="chart-title">Client Growth Over Time</div>
+            <div class="chart-container">
+              <canvas id="clientGrowthChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- R-9: WEALTH TRANSFER -->
+      <div id="r9">
+        <div class="page-title" style="margin-top: 48px;">Wealth Transfer & Succession Benchmarks</div>
+        <p class="page-subtitle">Succession planning, valuation multiples, and transition strategies</p>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">R-9: Firm Valuation Metrics</div>
+              <div class="card-subtitle">Your firm's estimated valuation vs. market</div>
+            </div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-label">Estimated Valuation</div>
+              <div class="stat-value">$28.5M</div>
+              <div class="stat-peer">Based on 2.85x revenue</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Revenue Multiple</div>
+              <div class="stat-value">2.85x</div>
+              <div class="stat-peer">Market: 2.5–3.2x</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">AUM Multiple</div>
+              <div class="stat-value">0.57%</div>
+              <div class="stat-peer">Market: 0.45–0.65%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Succession Plan Status</div>
+              <div class="stat-value" style="font-size: 18px;">Complete</div>
+              <div class="stat-peer">Documented & funded</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Valuation Multiple Trends</div>
+              <div class="card-subtitle">Market multiples over 5 years</div>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <div class="chart-title">Revenue Multiple Trends</div>
+            <div class="chart-container">
+              <canvas id="valuationTrendsChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- R-10: MACRO OUTLOOK -->
+      <div id="r10">
+        <div class="page-title" style="margin-top: 48px;">Macro Outlook Benchmarks</div>
+        <p class="page-subtitle">Economic trends, market conditions, and forward-looking indicators</p>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">R-10: Economic Indicators</div>
+              <div class="card-subtitle">Current macroeconomic environment assessment</div>
+            </div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-label">GDP Growth (YoY)</div>
+              <div class="stat-value">2.4%</div>
+              <div class="stat-peer">Prior: 2.1%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Inflation Rate</div>
+              <div class="stat-value">3.2%</div>
+              <div class="stat-peer">Target: 2.0%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Unemployment</div>
+              <div class="stat-value">3.8%</div>
+              <div class="stat-peer">Prior: 3.9%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Fed Funds Rate</div>
+              <div class="stat-value">4.25%</div>
+              <div class="stat-peer">Range: 4.0–4.5%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Market Performance</div>
+              <div class="card-subtitle">Equity and fixed income market trends</div>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <div class="chart-title">Market Index Performance (YTD)</div>
+            <div class="chart-container">
+              <canvas id="marketPerformanceChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- R-11: STRATEGIC OUTLOOK -->
+      <div id="r11">
+        <div class="page-title" style="margin-top: 48px;">Strategic Outlook Benchmarks</div>
+        <p class="page-subtitle">Long-term positioning, competitive threats, and strategic opportunities</p>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">R-11: Strategic Priorities</div>
+              <div class="card-subtitle">Top strategic initiatives for your segment</div>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div class="metric-row">
+              <span class="metric-rank">1</span>
+              <span class="metric-text">Digital Transformation & Client Experience</span>
+              <span class="metric-pct">89%</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-rank">2</span>
+              <span class="metric-text">AI & Automation Implementation</span>
+              <span class="metric-pct">84%</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-rank">3</span>
+              <span class="metric-text">Talent Acquisition & Retention</span>
+              <span class="metric-pct">78%</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-rank">4</span>
+              <span class="metric-text">Regulatory Compliance & Risk Management</span>
+              <span class="metric-pct">72%</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-rank">5</span>
+              <span class="metric-text">Revenue Growth & Diversification</span>
+              <span class="metric-pct">68%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">5-Year Growth Projection</div>
+              <div class="card-subtitle">Revenue and AUM growth scenarios</div>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <div class="chart-title">5-Year Revenue & AUM Projections</div>
+            <div class="chart-container">
+              <canvas id="growthProjectionChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- TICKER -->
+    <footer class="ticker">
+      <div class="ticker-content">
+        <span>SOC 2 COMPLIANT</span>
+        <span class="ticker-sep">•</span>
+        <span>4 COMPLIANCE SEGMENTS</span>
+        <span class="ticker-sep">•</span>
+        <span>2,400+ FIRMS TRACKED</span>
+        <span class="ticker-sep">•</span>
+        <span>Q1 2026 SENTIMENT INDEX: 61</span>
+        <span class="ticker-sep">•</span>
+        <span>11 BENCHMARK MODULES</span>
+        <span class="ticker-sep">•</span>
+        <span>QUARTERLY PUBLICATION CYCLE</span>
+        <span class="ticker-sep">•</span>
+        <span>ADVISOR SENTIMENT UP 3pts Q4→Q1</span>
+        <span class="ticker-sep">•</span>
+        <span>SOC 2 COMPLIANT</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // Exam Outcome Chart
+    const examOutcomeCtx = document.getElementById('examOutcomeChart');
+    if (examOutcomeCtx) {
+      new Chart(examOutcomeCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['No Deficiencies', 'Minor', 'Moderate', 'Serious'],
+          datasets: [{
+            data: [45, 35, 15, 5],
+            backgroundColor: ['#16A34A', '#F59E0B', '#D97706', '#DC2626'],
+            borderColor: '#FFFFFF',
+            borderWidth: 2,
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: true,
+              position: 'bottom',
+              labels: { color: '#6B7280', font: { size: 12, weight: '600' }, padding: 12 }
+            }
+          }
+        }
+      });
+    }
+
+    // Tech Modernization Chart
+    const techModernizationCtx = document.getElementById('techModernizationChart');
+    if (techModernizationCtx) {
+      new Chart(techModernizationCtx, {
+        type: 'line',
+        data: {
+          labels: ['2022', '2023', '2024', '2025', '2026'],
+          datasets: [
+            {
+              label: 'Your Firm',
+              data: [42, 54, 68, 78, 85],
+              borderColor: chartColors.oc,
+              backgroundColor: 'rgba(37, 99, 235, 0.05)',
+              borderWidth: 2.5,
+              tension: 0.4,
+              fill: true,
+              pointRadius: 5,
+            },
+            {
+              label: 'Peer Average',
+              data: [38, 48, 60, 72, 80],
+              borderColor: '#9CA3AF',
+              backgroundColor: 'rgba(156, 163, 175, 0.05)',
+              borderWidth: 2,
+              tension: 0.4,
+              fill: true,
+              borderDash: [5, 5],
+              pointRadius: 4,
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: true,
+              position: 'bottom',
+              labels: { color: '#6B7280', font: { size: 12, weight: '600' }, padding: 16 }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              ticks: { color: '#9CA3AF', font: { size: 12, weight: '500' } },
+              grid: { color: 'rgba(0, 0, 0, 0.05)' }
+            },
+            x: {
+              ticks: { color: '#9CA3AF', font: { size: 12, weight: '500' } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    // AI Maturity Chart
+    const aiMaturityCtx = document.getElementById('aiMaturityChart');
+    if (aiMaturityCtx) {
+      new Chart(aiMaturityCtx, {
+        type: 'line',
+        data: {
+          labels: ['Awareness', 'Exploration', 'Pilot', 'Deployment', 'Optimization'],
+          datasets: [{
+            label: 'Maturity Level',
+            data: [85, 62, 48, 28, 12],
+            borderColor: chartColors.oc,
+            backgroundColor: 'rgba(37, 99, 235, 0.05)',
+            borderWidth: 2.5,
+            tension: 0.4,
+            fill: true,
+            pointRadius: 6,
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              ticks: { color: '#9CA3AF', font: { size: 12, weight: '500' } },
+              grid: { color: 'rgba(0, 0, 0, 0.05)' }
+            },
+            x: {
+              ticks: { color: '#9CA3AF', font: { size: 12, weight: '500' } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    // Advisor Age Chart
+    const advisorAgeCtx = document.getElementById('advisorAgeChart');
+    if (advisorAgeCtx) {
+      new Chart(advisorAgeCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['<35', '35-45', '45-55', '55-65', '65+'],
+          datasets: [{
+            data: [8, 6, 5, 3, 2],
+            backgroundColor: ['#3B82F6', chartColors.oc, '#1E3A8A', '#DC2626', '#9CA3AF'],
+            borderColor: '#FFFFFF',
+            borderWidth: 2,
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: true,
+              position: 'bottom',
+              labels: { color: '#6B7280', font: { size: 12, weight: '600' }, padding: 12 }
+            }
+          }
+        }
+      });
+    }
+
+    // Fee Schedule Chart
+    const feeScheduleCtx = document.getElementById('feeScheduleChart');
+    if (feeScheduleCtx) {
+      new Chart(feeScheduleCtx, {
+        type: 'line',
+        data: {
+          labels: ['<$250K', '$250K-$500K', '$500K-$1M', '$1M-$5M', '$5M+'],
+          datasets: [
+            {
+              label: 'Your Firm',
+              data: [1.25, 1.10, 0.95, 0.75, 0.50],
+              borderColor: chartColors.oc,
+              backgroundColor: 'rgba(37, 99, 235, 0.05)',
+              borderWidth: 2.5,
+              tension: 0.4,
+              fill: true,
+              pointRadius: 5,
+            },
+            {
+              label: 'Peer Average',
+              data: [1.35, 1.15, 1.02, 0.80, 0.55],
+              borderColor: '#9CA3AF',
+              backgroundColor: 'rgba(156, 163, 175, 0.05)',
+              borderWidth: 2,
+              tension: 0.4,
+              fill: true,
+              borderDash: [5, 5],
+              pointRadius: 4,
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: true,
+              position: 'bottom',
+              labels: { color: '#6B7280', font: { size: 12, weight: '600' }, padding: 16 }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 1.5,
+              ticks: { color: '#9CA3AF', font: { size: 12, weight: '500' }, callback: v => v.toFixed(2) + '%' },
+              grid: { color: 'rgba(0, 0, 0, 0.05)' }
+            },
+            x: {
+              ticks: { color: '#9CA3AF', font: { size: 12, weight: '500' } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    // Performance Chart
+    const performanceCtx = document.getElementById('performanceChart');
+    if (performanceCtx) {
+      new Chart(performanceCtx, {
+        type: 'bar',
+        data: {
+          labels: ['Your Firm', 'Benchmark', 'Peer Avg'],
+          datasets: [
+            {
+              label: '1-Year',
+              data: [8.2, 7.9, 7.8],
+              backgroundColor: chartColors.oc,
+            },
+            {
+              label: '3-Year',
+              data: [7.5, 7.2, 7.1],
+              backgroundColor: '#3B82F6',
+            },
+            {
+              label: '5-Year',
+              data: [6.8, 6.5, 6.4],
+              backgroundColor: '#60A5FA',
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: true,
+              position: 'bottom',
+              labels: { color: '#6B7280', font: { size: 12, weight: '600' }, padding: 16 }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 10,
+              ticks: { color: '#9CA3AF', font: { size: 12, weight: '500' }, callback: v => v.toFixed(1) + '%' },
+              grid: { color: 'rgba(0, 0, 0, 0.05)' }
+            },
+            x: {
+              ticks: { color: '#9CA3AF', font: { size: 12, weight: '500' } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    // Client Growth Chart
+    const clientGrowthCtx = document.getElementById('clientGrowthChart');
+    if (clientGrowthCtx) {
+      new Chart(clientGrowthCtx, {
+        type: 'line',
+        data: {
+          labels: ['2023 Q1', '2023 Q3', '2024 Q1', '2024 Q3', '2025 Q1', '2025 Q3', '2026 Q1'],
+          datasets: [{
+            label: 'Total Clients',
+            data: [980, 1045, 1120, 1185, 1235, 1238, 1240],
+            borderColor: chartColors.oc,
+            backgroundColor: 'rgba(37, 99, 235, 0.05)',
+            borderWidth: 2.5,
+            tension: 0.4,
+            fill: true,
+            pointRadius: 5,
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 1300,
+              ticks: { color: '#9CA3AF', font: { size: 12, weight: '500' } },
+              grid: { color: 'rgba(0, 0, 0, 0.05)' }
+            },
+            x: {
+              ticks: { color: '#9CA3AF', font: { size: 12, weight: '500' } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    // Valuation Trends Chart
+    const valuationTrendsCtx = document.getElementById('valuationTrendsChart');
+    if (valuationTrendsCtx) {
+      new Chart(valuationTrendsCtx, {
+        type: 'line',
+        data: {
+          labels: ['2021', '2022', '2023', '2024', '2025', '2026'],
+          datasets: [{
+            label: 'Revenue Multiple',
+            data: [2.2, 2.35, 2.5, 2.65, 2.75, 2.85],
+            borderColor: chartColors.oc,
+            backgroundColor: 'rgba(37, 99, 235, 0.05)',
+            borderWidth: 2.5,
+            tension: 0.4,
+            fill: true,
+            pointRadius: 5,
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 3,
+              ticks: { color: '#9CA3AF', font: { size: 12, weight: '500' }, callback: v => v.toFixed(2) + 'x' },
+              grid: { color: 'rgba(0, 0, 0, 0.05)' }
+            },
+            x: {
+              ticks: { color: '#9CA3AF', font: { size: 12, weight: '500' } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    // Market Performance Chart
+    const marketPerformanceCtx = document.getElementById('marketPerformanceChart');
+    if (marketPerformanceCtx) {
+      new Chart(marketPerformanceCtx, {
+        type: 'bar',
+        data: {
+          labels: ['S&P 500', 'NASDAQ', 'Russell 2000', 'Bonds', 'Gold'],
+          datasets: [{
+            label: 'YTD Return (%)',
+            data: [8.2, 12.5, 4.2, 2.1, -1.3],
+            backgroundColor: [chartColors.oc, '#3B82F6', '#60A5FA', chartColors.ecco, '#F59E0B'],
+            borderRadius: 6,
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 15,
+              ticks: { color: '#9CA3AF', font: { size: 12, weight: '500' }, callback: v => v.toFixed(1) + '%' },
+              grid: { color: 'rgba(0, 0, 0, 0.05)' }
+            },
+            x: {
+              ticks: { color: '#9CA3AF', font: { size: 12, weight: '500' } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    // Growth Projection Chart
+    const growthProjectionCtx = document.getElementById('growthProjectionChart');
+    if (growthProjectionCtx) {
+      new Chart(growthProjectionCtx, {
+        type: 'line',
+        data: {
+          labels: ['2026', '2027', '2028', '2029', '2030', '2031'],
+          datasets: [
+            {
+              label: 'Revenue ($M)',
+              data: [10.0, 10.8, 11.6, 12.5, 13.5, 14.6],
+              borderColor: chartColors.oc,
+              backgroundColor: 'rgba(37, 99, 235, 0.05)',
+              borderWidth: 2.5,
+              tension: 0.4,
+              fill: true,
+              pointRadius: 5,
+              yAxisID: 'y',
+            },
+            {
+              label: 'AUM ($M)',
+              data: [500, 560, 625, 695, 770, 850],
+              borderColor: chartColors.ecco,
+              backgroundColor: 'rgba(22, 163, 74, 0.05)',
+              borderWidth: 2.5,
+              tension: 0.4,
+              fill: false,
+              yAxisID: 'y1',
+              pointRadius: 5,
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              display: true,
+              position: 'bottom',
+              labels: { color: '#6B7280', font: { size: 12, weight: '600' }, padding: 16 }
+            }
+          },
+          scales: {
+            y: {
+              type: 'linear',
+              position: 'left',
+              beginAtZero: true,
+              max: 16,
+              ticks: { color: '#9CA3AF', font: { size: 12, weight: '500' }, callback: v => '$' + v.toFixed(1) + 'M' },
+              grid: { color: 'rgba(0, 0, 0, 0.05)' }
+            },
+            y1: {
+              type: 'linear',
+              position: 'right',
+              beginAtZero: true,
+              max: 1000,
+              ticks: { color: '#9CA3AF', font: { size: 12, weight: '500' }, callback: v => '$' + v.toFixed(0) + 'M' },
+              grid: { display: false }
+            },
+            x: {
+              ticks: { color: '#9CA3AF', font: { size: 12, weight: '500' } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
